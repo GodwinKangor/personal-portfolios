@@ -2,7 +2,12 @@
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-A personal notebook/showcase site covering software engineering, ML/data, and 3D/design work, with a light/dark theme, a filterable project index, and a small interactive interest map. Built with plain React + CSS (no UI framework) — see `src/data/` for the editable profile, project, and capability content, and `src/App.css` for the design tokens and layout.
+A portfolio with two sides, chosen from the landing page:
+
+- **CS — Computer Science** (`#/cs`, `src/cs/`): a technical-manual layout — paper, hairlines, monospace annotations, numbered chapters and figures — for software, ML/data, and coursework projects. Links to the interactive skills universe at `#/universe`.
+- **DA — Digital Arts** (`#/da`, `src/da/`): a retro studio — warm 70s palette, chunky display type, old-OS windows — for 3D and design work.
+
+Built with plain React + CSS (no UI framework). Edit `src/data/profile.js` for each side's copy and `src/data/projects.js` for projects: a project's `category` decides its side, and `alsoOn: ["da"]` shows it on the other side too.
 
 ## Environment variables
 
