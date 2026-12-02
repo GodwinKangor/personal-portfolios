@@ -10,21 +10,14 @@ import energyTwinCover from "../assets/img/projects/dartmouth-energy-twin.jpg";
 
 const GH = "https://github.com/GodwinKangor";
 
-// Categories used for both the filter controls and the interest map.
-// "coursework" is reachable only through the filters, by design.
+// A project's category decides which side of the site it lives on (see
+// `sides` in data/profile.js). `alsoOn: ["da"]` shows it on the other side too.
 export const categories = [
-  { id: "all", label: "All" },
   { id: "software", label: "Software Engineering" },
   { id: "ml", label: "ML / Data" },
   { id: "coursework", label: "Coursework" },
   { id: "design", label: "Design / 3D" },
 ];
-
-// Subset of categories used by the interest map (see brief: coursework
-// stays accessible via the filters, not as its own map branch).
-export const mapCategories = ["software", "ml", "design"];
-
-export const featuredIds = ["hireflow", "exitify", "dartmouth-energy-twin"];
 
 export const projects = [
   {
@@ -52,6 +45,7 @@ export const projects = [
     repoUrl: `${GH}/MapWRLD`,
     demoUrl: "https://dartmouth-energy-twin.vercel.app",
     image: energyTwinCover,
+    alsoOn: ["da"],
   },
   {
     id: "movers-transport",
@@ -229,3 +223,7 @@ export const projects = [
     repoUrl: `${GH}/Ice_Cream_Finder`,
   },
 ];
+
+// Projects shown on one side of the site, in the order listed above.
+export const projectsForSide = (side, categoryIds) =>
+  projects.filter((p) => categoryIds.includes(p.category) || p.alsoOn?.includes(side));

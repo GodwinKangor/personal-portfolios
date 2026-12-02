@@ -3,7 +3,14 @@ import { social } from "../data/profile";
 
 const initialDetails = { name: "", email: "", message: "" };
 
-export const Contact = () => {
+// Each side styles this through `className`; the form behaviour is shared.
+export const Contact = ({
+  id = "connect",
+  className = "",
+  label = "Contact",
+  title = "Get in touch",
+  intro = "Reach out about a project, opportunity, or anything else — or find me directly:",
+}) => {
   const formspreeId = process.env.REACT_APP_FORMSPREE_ID;
   const isConfigured = Boolean(formspreeId);
 
@@ -47,14 +54,12 @@ export const Contact = () => {
   };
 
   return (
-    <section className="contact" id="connect">
+    <section className={`contact ${className}`.trim()} id={id}>
       <div className="section-shell contact__grid">
         <div>
-          <p className="section-label">Contact</p>
-          <h2>Get in touch</h2>
-          <p className="contact__intro">
-            Reach out about a project, opportunity, or anything else — or find me directly:
-          </p>
+          <p className="section-label">{label}</p>
+          <h2>{title}</h2>
+          <p className="contact__intro">{intro}</p>
           <div className="contact__social">
             <a href={social.github} target="_blank" rel="noopener noreferrer">
               GitHub
